@@ -26,6 +26,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/fonts");
+  eleventyConfig.addPassthroughCopy("src/favicon.ico");
+  eleventyConfig.addPassthroughCopy("src/favicon.svg");
+  eleventyConfig.addPassthroughCopy("src/apple-touch-icon.png");
    eleventyConfig.addFilter("sanityImage", (image, width) => {
     // The Sanity URL builder is immutable: each call returns a new builder
     let imageBuilder = urlFor(image).auto("format");
