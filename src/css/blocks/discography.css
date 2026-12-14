@@ -1,0 +1,147 @@
+.discography {
+  max-width: 55rem;
+  margin-inline: auto;
+}
+
+.discography__header {
+  padding-block-end: var(--space-xl);
+}
+
+.discography__intro {
+  margin-block-start: var(--space-xs);
+  max-width: 60ch;
+  font-family: "DM Serif Text", serif;
+  font-style: italic;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-fine);
+}
+
+.discography__section {
+  border-block-start: 2px solid var(--dark);
+  padding-block-start: var(--space-s);
+}
+
+.discography__section + .discography__section {
+  margin-block-start: var(--space-xl);
+}
+
+.discography__section-title {
+  font-family: "DM Serif Display", serif;
+  font-weight: var(--font-normal);
+  font-size: var(--size-step-2);
+}
+
+.discography__section .album-list {
+  list-style: none;
+  margin-block-start: var(--space-m);
+}
+
+.album-list__item {
+  padding-block: var(--space-l);
+}
+
+.album-list__item:first-child {
+  padding-block-start: 0;
+}
+
+.album-list__item + .album-list__item {
+  border-block-start: 1px solid var(--mid-grey);
+}
+
+.album {
+  display: grid;
+  gap: var(--space-m);
+  align-items: start;
+}
+
+.album__artwork {
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--mid-grey);
+}
+
+.album__artwork--placeholder {
+  background: var(--midlight-grey);
+}
+
+.album__body {
+  --flow-space: var(--space-xs);
+  max-width: 60ch;
+}
+
+.album__eyebrow,
+.album__label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dark-grey);
+}
+
+.album__eyebrow {
+  font-size: var(--size-step--1);
+}
+
+.album__title {
+  --flow-space: var(--space-2xs);
+  max-width: none;
+  font-family: "DM Serif Display", serif;
+  font-weight: var(--font-normal);
+  font-size: var(--size-step-3);
+}
+
+.album__subtitle {
+  --flow-space: var(--space-2xs);
+  font-style: italic;
+  color: var(--dark-grey);
+}
+
+.album__description,
+.album__note {
+  color: var(--dark-mid);
+}
+
+.album__label {
+  font-size: var(--size-step--2);
+  font-weight: var(--font-normal);
+  font-family: inherit;
+}
+
+.album__quote {
+  --flow-space: var(--space-s);
+}
+
+.album__quote q {
+  font-weight: var(--font-normal);
+  font-size: var(--size-step-0);
+  line-height: var(--leading-standard);
+}
+
+.album__quote footer {
+  font-size: var(--size-step--1);
+}
+
+.album__awards {
+  --flow-space: var(--space-s);
+}
+
+.album__awards ul {
+  --flow-space: var(--space-2xs);
+  margin-block: var(--space-2xs) 0;
+}
+
+.album__actions {
+  --flow-space: var(--space-m);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+@media (min-width: 50em) {
+  .album {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+
+}

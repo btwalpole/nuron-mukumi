@@ -1,0 +1,97 @@
+---
+layout: layouts/page.html
+eleventyComputed:
+  title: "{{ discographyPage.title or 'Discography' }}"
+---
+
+{% macro albumEntry(album, upcoming, first) %}
+<li class="album-list__item">
+  <article class="album">
+    {% if album.artwork %}
+    <img
+      class="album__artwork"
+      src="{{ album.artwork | sanityImage(600) }}"
+      srcset="{{ album.artwork | sanityImage(300) }} 300w, {{ album.artwork | sanityImage(600) }} 600w, {{ album.artwork | sanityImage(900) }} 900w"
+      sizes="(min-width: 50em) 18rem, 100vw"
+      alt="{{ album.artwork.alt or ('Album cover: ' + album.title) }}"
+      width="600"
+      height="600"
+      loading="{{ 'eager' if first else 'lazy' }}"
+    />
+    {% else %}
+    <div class="album__artwork album__artwork--placeholder" aria-hidden="true"></div>
+    {% endif %}
+
+    <div class="album__body flow">
+      <p class="album__eyebrow">
+        {% if upcoming %}Coming {{ album.releaseDate }}{% else %}{{ album.year }}{% endif %} · {{ album.label }}
+      </p>
+      <h4 class="album__title">{{ album.title }}</h4>
+      {% if album.subtitle %}
+      <p class="album__subtitle">{{ album.subtitle }}</p>
+      {% endif %}
+
+      <p class="album__description">{{ album.description }}</p>
+
+      {% if album.quote.text and album.quote.link.url %}
+      <blockquote class="album__quote">
+        <q>{{ album.quote.text | trim }}</q>
+        <footer>
+          <a href="{{ album.quote.link.url }}">{{ album.quote.link.text }}</a>
+        </footer>
+      </blockquote>
+      {% endif %}
+
+      {% if album.awardNominations.length %}
+      <div class="album__awards">
+        <p class="album__label">Award nominations</p>
+        <ul>
+          {% for award in album.awardNominations %}
+          <li>
+            {% if award.url %}<a href="{{ award.url }}">{{ award.text }}</a>{% else %}{{ award.text }}{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if album.link %}
+      <div class="album__actions">
+        <a class="button" data-button-variant="dark" href="{{ album.link }}">
+          {% if upcoming %}Pre-save the album{% else %}Listen to the album{% endif %}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+</li>
+{% endmacro %}
+
+<div class="discography">
+  <header class="discography__header">
+    <h2>{{ discographyPage.title or 'Discography' }}</h2>
+    {% if discographyPage.intro %}
+    <p class="discography__intro">{{ discographyPage.intro }}</p>
+    {% endif %}
+  </header>
+
+  {% if albums.upcoming.length %}
+  <section class="discography__section" aria-labelledby="upcoming-heading">
+    <h3 class="discography__section-title" id="upcoming-heading">Upcoming releases</h3>
+    <ol class="album-list" role="list">
+      {% for album in albums.upcoming %}
+      {{ albumEntry(album, true, loop.first) }}
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section class="discography__section" aria-labelledby="released-heading">
+    <h3 class="discography__section-title" id="released-heading">Released albums</h3>
+    <ol class="album-list" role="list">
+      {% for album in albums.released %}
+      {{ albumEntry(album, false, loop.first and not albums.upcoming.length) }}
+      {% endfor %}
+    </ol>
+  </section>
+</div>
