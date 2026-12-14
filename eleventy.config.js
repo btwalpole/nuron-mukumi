@@ -39,6 +39,40 @@ export default function (eleventyConfig) {
 
     return imageBuilder.url();
   });
+
+  // "https://www.youtube.com/watch?v=abc" → "abc"; null for non-YouTube URLs
+  eleventyConfig.addFilter("youtubeId", (url) => {
+    if (!url) return null;
+    try {
+      const { hostname, pathname, searchParams } = new URL(url);
+      const host = hostname.replace(/^(www\.|m\.)/, "");
+      if (host === "youtu.be") return pathname.slice(1) || null;
+      if (host === "youtube.com" || host === "youtube-nocookie.com") {
+        if (searchParams.get("v")) return searchParams.get("v");
+        const match = pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/);
+        return match ? match[1] : null;
+      }
+    } catch {}
+    return null;
+  });
+
+  // "https://www.facebook.com/…" → "Facebook"
+  eleventyConfig.addFilter("siteName", (url) => {
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      const name = host.split(".").slice(-2, -1)[0] || host;
+      return name.charAt(0).toUpperCase() + name.slice(1);
+    } catch {
+      return "another site";
+    }
+  });
+
+  // 43749938 → "43.7 MB"
+  eleventyConfig.addFilter("fileSize", (bytes) => {
+    if (!bytes) return "";
+    const mb = bytes / 1_000_000;
+    return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1000)} KB`;
+  });
 }
 
 export const config = {

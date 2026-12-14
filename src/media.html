@@ -1,0 +1,138 @@
+---
+layout: layouts/page.html
+eleventyComputed:
+  title: "{{ mediaPage.title or 'Media' }}"
+---
+
+{% macro videoEntry(video, featured) %}
+{% set ytId = video.url | youtubeId %}
+<article class="video{% if featured %} video--featured{% endif %}">
+  <div class="video__frame">
+    {% if ytId %}
+    {# Links to YouTube without JS; video-facade.js swaps it for the embed on click #}
+    <a
+      class="video__poster"
+      href="{{ video.url }}"
+      data-youtube-id="{{ ytId }}"
+      data-title="{{ video.title }}"
+    >
+      {% if video.thumbnail %}
+      <img
+        src="{{ video.thumbnail | sanityImage(1280 if featured else 640) }}"
+        alt=""
+        loading="{{ 'eager' if featured else 'lazy' }}"
+      />
+      {% else %}
+      <img
+        src="https://i.ytimg.com/vi/{{ ytId }}/{{ 'maxresdefault' if featured else 'hqdefault' }}.jpg"
+        {% if featured %}onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ ytId }}/hqdefault.jpg'"{% endif %}
+        alt=""
+        loading="{{ 'eager' if featured else 'lazy' }}"
+      />
+      {% endif %}
+      <span class="video__play" aria-hidden="true"></span>
+      <span class="visually-hidden">Play video: {{ video.title }}</span>
+    </a>
+    {% else %}
+    <a class="video__poster" href="{{ video.url }}" target="_blank" rel="noopener">
+      {% if video.thumbnail %}
+      <img src="{{ video.thumbnail | sanityImage(1280 if featured else 640) }}" alt="" loading="lazy" />
+      {% endif %}
+      <span class="video__play" aria-hidden="true"></span>
+      <span class="visually-hidden">Watch {{ video.title }} on {{ video.url | siteName }} (opens in a new tab)</span>
+    </a>
+    {% endif %}
+  </div>
+  <div class="video__body">
+    <h4 class="video__title">{{ video.title | trim }}</h4>
+    {% if video.subtitle %}
+    <p class="video__subtitle">{{ video.subtitle }}</p>
+    {% endif %}
+    {% if not ytId %}
+    <p class="video__note">Plays on {{ video.url | siteName }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+<div class="media">
+  <header class="media__header">
+    <h2>{{ mediaPage.title or 'Media' }}</h2>
+    {% if mediaPage.intro %}
+    <p class="media__intro">{{ mediaPage.intro }}</p>
+    {% endif %}
+    <nav class="media__jump" aria-label="On this page">
+      {% if mediaPage.videos.length %}<a href="#videos">Videos</a>{% endif %}
+      {% if mediaPage.photos.length %}<a href="#press-photos">Press photos</a>{% endif %}
+    </nav>
+  </header>
+
+  {% if mediaPage.videos.length %}
+  <section class="media__section" id="videos" aria-labelledby="videos-heading">
+    <h3 class="media__section-title" id="videos-heading">Videos</h3>
+
+    {{ videoEntry(mediaPage.videos[0], true) }}
+
+    {% if mediaPage.videos.length > 1 %}
+    <ul class="video-grid" role="list">
+      {% for video in mediaPage.videos %}
+      {% if not loop.first %}
+      <li>{{ videoEntry(video, false) }}</li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if mediaPage.moreVideosUrl %}
+    <p class="media__more">
+      <a href="{{ mediaPage.moreVideosUrl }}" target="_blank" rel="noopener">More on YouTube <span aria-hidden="true">→</span></a>
+    </p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if mediaPage.photos.length %}
+  <section class="media__section" id="press-photos" aria-labelledby="photos-heading">
+    <h3 class="media__section-title" id="photos-heading">Press photos</h3>
+    {% if mediaPage.pressPhotosIntro %}
+    <p class="media__section-intro">{{ mediaPage.pressPhotosIntro }}</p>
+    {% endif %}
+
+    <ul class="photo-grid" role="list">
+      {% for photo in mediaPage.photos %}
+      {% set filename = photo.asset.originalFilename or ('nuron-mukumi-' + loop.index + '.' + photo.asset.extension) %}
+      {% set position = ((photo.hotspot.x * 100) + '% ' + (photo.hotspot.y * 100) + '%') if photo.hotspot else '50% 50%' %}
+      <li class="photo">
+        <a
+          class="photo__link"
+          href="{{ photo.asset.url }}?dl={{ filename | urlencode }}"
+          download="{{ filename }}"
+        >
+          <img
+            class="photo__image"
+            src="{{ photo | sanityImage(600) }}"
+            srcset="{{ photo | sanityImage(400) }} 400w, {{ photo | sanityImage(600) }} 600w, {{ photo | sanityImage(900) }} 900w"
+            sizes="(min-width: 50em) 14rem, 50vw"
+            alt="{{ photo.alt }}"
+            style="object-position: {{ position }}"
+            loading="lazy"
+          />
+          <span class="photo__meta">
+            <span>
+              High-res {{ photo.asset.extension | upper }} · {{ photo.asset.size | fileSize }}
+              {% if photo.asset.metadata.dimensions %}<br />{{ photo.asset.metadata.dimensions.width }} × {{ photo.asset.metadata.dimensions.height }} px{% endif %}
+            </span>
+            <span class="photo__download">Download <span aria-hidden="true">↓</span></span>
+          </span>
+        </a>
+        {% if photo.credit %}
+        <p class="photo__credit">Photo: {{ photo.credit }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+
+<script src="{{ '/js/video-facade.js' | url }}" type="module"></script>
