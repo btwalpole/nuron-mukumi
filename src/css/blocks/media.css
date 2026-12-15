@@ -161,7 +161,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-l) var(--space-m);
+  gap: var(--space-2xl) var(--space-m);
 }
 
 /* Spacing lives on the featured video: the reset zeroes list margins */
