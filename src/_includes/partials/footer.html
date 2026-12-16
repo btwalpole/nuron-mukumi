@@ -3,19 +3,21 @@
     <!-- <button class="button" data-button-variant="dark-footer">
           Get Concert Updates
         </button> -->
-    <p>info@nuronmukumi.com</p>
+    {% if footer.email %}
+    <p>{{ footer.email }}</p>
+    {% endif %}
     <p class="footer-header">Nuron Mukumi</p>
     <div class="repel">
       <ul class="cluster" role="list">
-      {% for link in homePage.footerLinks %}
+      {% for link in footer.socialLinks %}
         <li>
-          <a href="{{ link.url }}" target="_blank">
+          <a href="{{ link.url }}" target="_blank" rel="noopener">
             {{ link.text }}
           </a>
         </li>
       {% endfor %}
       </ul>
-      <p>© Nuron Mukumi 2026</p>
+      <p>© Nuron Mukumi {% year %}</p>
     </div>
   </div>
 </footer>

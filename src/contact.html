@@ -1,0 +1,52 @@
+---
+layout: layouts/page.html
+eleventyComputed:
+  title: "{{ contactPage.title or 'Contact' }}"
+---
+
+<div class="contact">
+  <header class="contact__header">
+    <h2>{{ contactPage.title or 'Contact' }}</h2>
+    {% if contactPage.intro %}
+    <p class="contact__intro">{{ contactPage.intro }}</p>
+    {% endif %}
+  </header>
+
+  {% if contactPage.contacts.length %}
+  <ul class="contact-grid" role="list">
+    {% for contact in contactPage.contacts %}
+    <li class="card contact-card">
+      <div class="flow">
+        {% if contact.role %}
+        <p class="card__eyebrow">{{ contact.role }}</p>
+        {% endif %}
+        <h3 class="contact-card__name">{{ contact.name }}</h3>
+        {% if contact.subtitle %}
+        <p class="card__subhead">{{ contact.subtitle }}</p>
+        {% endif %}
+        <dl class="contact-card__details">
+          {% if contact.email %}
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
+          </div>
+          {% endif %}
+          {% if contact.phone %}
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:{{ contact.phone | telHref }}">{{ contact.phone }}</a></dd>
+          </div>
+          {% endif %}
+          {% if contact.website %}
+          <div>
+            <dt>Website</dt>
+            <dd><a href="{{ contact.website }}" target="_blank" rel="noopener">{{ contact.website | displayUrl }}</a></dd>
+          </div>
+          {% endif %}
+        </dl>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>

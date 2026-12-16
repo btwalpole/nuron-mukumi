@@ -67,6 +67,21 @@ export default function (eleventyConfig) {
     }
   });
 
+  // Year at build time, e.g. for the footer copyright
+  eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+
+  // "+49 (0) 69 17511457" → "+496917511457"
+  eleventyConfig.addFilter("telHref", (phone) => {
+    if (!phone) return "";
+    return phone.replace(/\(0\)/g, "").replace(/[^\d+]/g, "");
+  });
+
+  // "https://www.mb-concerts.com/" → "mb-concerts.com"
+  eleventyConfig.addFilter("displayUrl", (url) => {
+    if (!url) return "";
+    return url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+  });
+
   // 43749938 → "43.7 MB"
   eleventyConfig.addFilter("fileSize", (bytes) => {
     if (!bytes) return "";

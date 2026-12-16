@@ -4,7 +4,7 @@ import { toHTML } from "@portabletext/to-html";
 const client = createClient({
   projectId: 'ct7ldo6w',
   dataset: 'production',
-  useCdn: true,
+  useCdn: false,
   apiVersion: '2026-03-01',
 })
 

@@ -1,0 +1,61 @@
+.contact {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.contact__header {
+  padding-block-end: var(--space-xl);
+}
+
+.contact__intro {
+  margin-block-start: var(--space-xs);
+  max-width: 50ch;
+  font-family: "DM Serif Text", serif;
+  font-style: italic;
+  font-size: var(--size-step-1);
+  line-height: var(--leading-fine);
+}
+
+.contact-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-m);
+}
+
+.contact-card {
+  justify-content: flex-start;
+  padding: var(--space-m);
+}
+
+.contact-card__name {
+  --flow-space: 0.5rem;
+  max-width: none;
+  font-family: "DM Serif Display", serif;
+  font-weight: var(--font-normal);
+  font-size: var(--size-step-2);
+  line-height: var(--leading-fine);
+}
+
+.contact-card .card__subhead {
+  --flow-space: 0.25rem;
+}
+
+.contact-card__details {
+  --flow-space: var(--space-s);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.contact-card__details dt {
+  text-transform: uppercase;
+  font-size: var(--size-step--1);
+  letter-spacing: var(--uppercase-kerning);
+  color: var(--dark-grey);
+}
+
+.contact-card__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
