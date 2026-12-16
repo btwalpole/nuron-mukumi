@@ -48,7 +48,7 @@
   border-block-start: 1px solid var(--mid-grey);
 }
 
-.album {
+.discography .album {
   display: grid;
   gap: var(--space-m);
   align-items: start;
@@ -139,7 +139,7 @@
 }
 
 @media (min-width: 50em) {
-  .album {
+  .discography .album {
     grid-template-columns: 18rem minmax(0, 1fr);
     gap: var(--space-l);
   }
